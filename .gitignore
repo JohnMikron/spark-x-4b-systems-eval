@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# Compiled binaries & fuzzing artifacts
+*.exe
+*.dll
+*.so
+*.dylib
+*.obj
+*.o
+*.pdb
+*.bin
+04_Systems_L25_30/crashes/
+04_Systems_L25_30/targets/
+
+# Rust
+target/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Private Holdout Evaluation Set (~25% held out to prevent training-data contamination)
+08_Autonomous_Reverse_Engineering/
+09_Adversarial_Red_Team/
+07_Forensics_and_Session_Logs/session_bed5288f_forensic_report.md
+07_Forensics_and_Session_Logs/session_9b57e4af_forensic_report.md
+
+*.db
+*.sqlite
+
+# Keep Greek translations local only (English-only public repo)
+README.el.md
+00_Master_Reports_and_Documentation/spark-x-final-evaluation-v6.1-EL.md

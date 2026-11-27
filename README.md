@@ -1,0 +1,105 @@
+# Spark-X 4B & 1.7B Local SLM Systems Evaluation
+
+Empirical evaluation, prototype artifacts, and session forensics testing local small language models (**Spark-X 2.6-4B** and **Spark-X2.6-1.7B**) inside an iterative tool-calling harness (`llama.cpp` + DeepSeek Harness) on consumer hardware (**Intel Core i7-4930K, 32GB DDR3, 1× NVIDIA RTX 3060 12GB, Windows 11 x64 + WSL2**).
+
+Rather than synthetic single-turn benchmarks, this repository collects real multi-step prototype tasks—in C11, Rust, and Python—alongside **honest forensic audits of where the 4B/1.7B models failed, skewed benchmarks, left subtle systems bugs, or required human/frontier intervention**.
+
+> **Note on Holdout Set:** Roughly ~25% of the hardest multi-step agentic tasks (autonomous binary reverse engineering and adversarial SAST/SARIF suites) are kept private locally to avoid training-data contamination for future model releases.
+
+---
+
+## Repository Structure
+
+```text
+├── 00_Master_Reports_and_Documentation/
+│   ├── BENCHMARK_CHRONICLES_AND_METHODOLOGY.md   # Full methodology, runtime flags & harness setup
+│   ├── spark-x-final-evaluation-v6.1-EN.md       # English evaluation report (internal rubric)
+│   └── spark_x_definitive_frontier_synthesis.md  # 4B vs 1.7B failure/success analysis
+│
+├── 01_Foundation_L1_16/
+│   └── system_health_audit.py                    # System telemetry script (CPU/RAM/Disk/GPU)
+│
+├── 02_Architecture_and_Web_L17_20/
+│   ├── telemetry_microservice.py                 # Background sampler thread + sequential HTTPServer + SQLite
+│   ├── telemetry_dashboard.py                    # HTML/CSS dashboard prototype
+│   ├── telemetry_websocket_server.py             # Pure-stdlib RFC 6455 WebSocket prototype
+│   ├── test_*.py                                 # Unit & integration tests
+│   └── Launch_WebSocket_Dashboard.bat
+│
+├── 03_RealTime_Gaming_DualSnake/
+│   └── dual_snake_cyberpunk.py                   # Multi-threaded Tkinter game + A* bot (post-audit fixed)
+│
+├── 04_Systems_L25_30/
+│   ├── spark_lang.py / test_spark_lang.py        # Tree-walking interpreter prototype & REPL (33/33)
+│   ├── spark_fuzz.py / test_spark_fuzz.py        # Educational PE/ELF parser & Python-target fuzzing harness (5/5)
+│   ├── spark_raft.py / test_spark_raft.py        # Simplified 3-node Raft prototype over TCP JSON (8/8)
+│   └── spark_dock.py / test_spark_dock.py        # Educational 3D quaternion Metropolis-Hastings simulation (9/9)
+│
+├── 05_HFT_C11_Matching_Engine/
+│   ├── hft_matching_engine.c                     # Original 4B C11 LOB (had benchmark skew)
+│   ├── hft_matching_engine_fixed.c               # Post-audit C11 LOB prototype (167–704 ns/op)
+│   ├── _clock_probe*.c / probe_qpc.c             # Win32 QPC hypervisor timer probes
+│   └── session_41e8ced0_digest.txt               # 418-step session trace
+│
+├── 06_PhotoCraft_Rust_Engine/
+│   ├── noise.rs                                  # Pure-Rust fBm value noise + separable box blur
+│   ├── render_noise_demo.rs / render_composite_demo.rs
+│   └── Cargo.toml                                # Extracted snapshot (requires parent photocraft workspace to build)
+│
+├── 07_Forensics_and_Session_Logs/
+│   ├── session_cdf40103_dump.txt                 # 4B Dual-Snake trace (99.31% KV cache hit)
+│   ├── session_552a23da_dump.txt                 # 1.7B Dual-Snake trace (37-step loop trap)
+│   ├── turn5_detailed_story.txt                  # PhotoCraft WSL2 9P trace (305 turns)
+│   └── forensics_metrics_full.json               # Token & KV-cache telemetry
+│
+└── 10_Model_Research_Deliverable/
+    ├── AI-Models-Research-2026.md                # Output of Nov 11 web-research & synthesis benchmark task
+    └── AI-Models-Research-2026-Full-Spectrum.md  # Full-spectrum model catalog task output
+```
+
+---
+
+## Known Prototype Limitations (Audited)
+
+To keep this evaluation strictly honest, these artifacts are **model-generated prototypes** rather than production software. Code review identified the following concrete limitations:
+
+1. **Sequential HTTP in `telemetry_microservice.py`**: Uses `http.server.HTTPServer` (sequential request handling) rather than `ThreadingHTTPServer`; only the background metric sampler runs on a separate thread.
+2. **HFT Hash Deletion & `active_ids` in `hft_matching_engine_fixed.c`**:
+   - Open-addressing `hash_remove` clears slots directly without tombstones or backward-shift repair, which can break linear-probing lookup chains for colliding keys after cancellations.
+   - `active_ids` is not pruned when a resting order is fully filled during `match_levels`, so later cancel attempts can target already-filled IDs.
+   - Initial `107 ns/op` headline telemetry from the 4B model was skewed by premature order release and 92% empty-book cancels.
+3. **Simplified Raft Prototype (`spark_raft.py`)**: Uses unframed JSON over TCP (vulnerable to stream coalescence under load) and simplified log/safety checks validated on a 3-node local test rather than full Raft protocol invariants.
+4. **Educational Fuzzer & Docking (`spark_fuzz.py`, `spark_dock.py`)**: `spark_fuzz.py` exercises synthetic Python targets via hex CLI arguments rather than general-purpose native binary fuzzing; `spark_dock.py` uses synthetic data and simplified scoring rather than a scientifically validated docking engine.
+5. **Workspace-Dependent Rust Snapshot (`06_PhotoCraft_Rust_Engine`)**: `Cargo.toml` inherits workspace dependencies from `storytold/photocraft` and does not build standalone outside that parent workspace.
+6. **Internal Rubric Scoring**: Numeric scores (e.g., `237.5/250`) reflect an internal project rubric for comparing local SLM runs, not an independent standardized benchmark.
+
+---
+
+## Key Behavioral & Harness Findings (4B vs 1.7B)
+
+* **4B Sustained Context & Self-Correction**: Maintained **99.31% KV cache hit rate** at 32.3 TPS (964 ms TTFT) up to 112K+ tokens, diagnosed a WSL2 9P shadow-write path mismatch via `stat`/`mtime`, and wrote Win32 QPC timer probes when sandbox clocks returned `0 ms`.
+* **1.7B Compaction Thrashing & Descriptor Trap**: Dropped to **48.84% KV cache hit rate** (3.34s–7.9s TTFT spikes) when harness auto-compaction triggered at ~31.5K tokens, and entered a **37-step autoregressive loop** over Python's descriptor protocol (`TypeError` on monkey-patched `self`).
+
+---
+
+## Quick Verification
+
+All public Python modules use the **Python standard library only** (zero `pip` dependencies).
+
+```powershell
+# 1. Core Python suites (01, 02, 04)
+python 01_Foundation_L1_16/system_health_audit.py
+python -m unittest discover -s 02_Architecture_and_Web_L17_20 -p "test_*.py"
+python 04_Systems_L25_30/test_spark_lang.py
+python 04_Systems_L25_30/test_spark_fuzz.py
+python 04_Systems_L25_30/test_spark_raft.py
+python 04_Systems_L25_30/test_spark_dock.py
+
+# 2. C11 HFT Matching Engine Prototype (MinGW / GCC)
+gcc -Wall -Wextra -O3 -std=c11 05_HFT_C11_Matching_Engine/hft_matching_engine_fixed.c -o hft_engine.exe
+.\hft_engine.exe
+```
+
+## License
+
+[MIT](./LICENSE)
