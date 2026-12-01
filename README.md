@@ -80,6 +80,18 @@ To keep this evaluation strictly honest, these artifacts are **model-generated p
 * **4B Sustained Context & Self-Correction**: Maintained **99.31% KV cache hit rate** at 32.3 TPS (964 ms TTFT) up to 112K+ tokens, diagnosed a WSL2 9P shadow-write path mismatch via `stat`/`mtime`, and wrote Win32 QPC timer probes when sandbox clocks returned `0 ms`.
 * **1.7B Compaction Thrashing & Descriptor Trap**: Dropped to **48.84% KV cache hit rate** (3.34s–7.9s TTFT spikes) when harness auto-compaction triggered at ~31.5K tokens, and entered a **37-step autoregressive loop** over Python's descriptor protocol (`TypeError` on monkey-patched `self`).
 
+### Follow-up: Controlled Auto-Compaction A/B Replay (Dec 1, 2026)
+
+Following maintainer feedback on [XHToken/Spark-X2.6#33](https://github.com/XHToken/Spark-X2.6/discussions/33), we replayed the exact pre-fix `dual_snake_cyberpunk.py` (764 lines) and `Spark-X2.6-1.7B.Q8_0` blob (`131,072` context, `maxTokens=32,768`, `--temp 0.6`) on `llama.cpp b12839` + `DSH 0.2.3-alpha.3` to isolate harness compaction from model looping:
+
+| Run | Auto-Compaction | Prompt Variant | Compactions | Peak Context & Cache-Read Share | First Repeated Error | Stop Reason |
+|---|---|---|---|---|---|---|
+| **A** (`ebf3121a`) | **ON** (`auto: true`) | Exact Step-1 prompt | `prune` + 5× `start/end` (Steps 10–14) | `98.5%` (Step 6) → **`29.7%–36.0%`** (Steps 11–14) | None (3 one-off script errors resolved) | `completed` (15 steps) |
+| **B** (`58282ae4`) | **OFF** (`auto: false`) | Exact Step-1 prompt | **0** | `29,216` tok (`84.4%` at Step 3; `96.5%` Step 1) | None (static read/grep only) | `completed` (3 steps) |
+| **C** (`681a554a`) | **OFF** (`auto: false`) | Forced runtime `pwsh` verification | **0** | **`99.4%–99.8%`** up to **`131,072`** tok | `RecursionError` at `dual_snake_cyberpunk.py:663` (Steps 18, 20, 22) | `max-tokens` (29 steps) |
+
+**Result:** The KV-cache collapse (`98.5% → 29.7%`) is **100% caused by DSH auto-compaction thrashing** around `32,768` tokens (`131,072 − 32,768 − 65,536` default headroom), whereas `1.7B`'s Python monkey-patching loop persists even with compaction OFF and `99.8%` cache hit.
+
 ---
 
 ## Quick Verification

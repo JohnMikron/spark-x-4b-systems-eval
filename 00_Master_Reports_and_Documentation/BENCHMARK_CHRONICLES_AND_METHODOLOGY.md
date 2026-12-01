@@ -321,6 +321,20 @@ The empirical telemetry gathered across 418 HFT steps, 305 PhotoCraft turns, and
 * Pretraining corpora are heavily dominated by Web DOM and JavaScript standards. In the absence of static type grounding, models default to high-frequency tokens (`ArrowUp`) over low-frequency desktop APIs (`<Up>`).
 * **Solution**: Local agent harnesses must incorporate deterministic pre-execution AST linters (`ruff`, `mypy`) into the tool loop to catch framework-level syntax discrepancies before triggering expensive execution cycles.
 
+### D. Controlled Auto-Compaction A/B Replay (Dec 1, 2026 — XHToken/Spark-X2.6#33)
+Following maintainer triage on [XHToken/Spark-X2.6#33](https://github.com/XHToken/Spark-X2.6/discussions/33), we executed a controlled A/B replay on the updated local stack (`llama.cpp b12839` + `DSH 0.2.3-alpha.3`) using the exact `Spark-X2.6-1.7B.Q8_0` Ollama blob (`sha256-8d96279c95ae2be111576f3f599880598be0922efee15069b4d7e4dd96ef6ed4`), the exact 764-line pre-fix `dual_snake_cyberpunk.py`, `contextWindow=131,072`, `maxTokens=32,768` reserved for generation, and `--temp 0.6 --top-p 0.95 --repeat-penalty 1.05`:
+
+* **Run A — Auto-Compaction ON (`auto: true`, Session `ebf3121a`)**:
+  - Reached `32,441` total tokens (`98.5%` cache-read share) at Step 6, experienced `compaction/prune` (Step 6→7, dropping hit rate to `45.9%`), and crossed the `32,768` trigger (`131,072 − 32,768 − 65,536` default `headroomTokens`) at Step 10 (`33,026` tokens).
+  - Post-compaction context remained above threshold (`32,812 – 37,038` tokens across Steps 11–14), triggering per-step compaction and collapsing cache-read share to **`29.7% – 36.0%`** before completing at Step 15 (`44,486` tokens, `73.8%` hit; `reason: completed`, no `lambda self:` loop).
+* **Run B — Auto-Compaction OFF (`auto: false`, Session `58282ae4`)**:
+  - `0` compactions, `0` errors; completed statically via `read` + `grep` in 3 steps (`29,216` total tokens, `84.4%` cache hit at Step 3, `96.5%` at Step 1; `reason: completed`).
+* **Run C — Auto-Compaction OFF + Forced Runtime Python Verification (`auto: false`, Session `681a554a`)**:
+  - `0` compactions; KV-cache hit rate remained at **`99.4% – 99.8%`** from Step 5 (`32,584` tokens) all the way to **`131,072` tokens at Step 29 (`99.8%` hit)**, confirming zero KV-cache collapse without compaction.
+  - However, `1.7B` entered a repeated **`RecursionError: maximum recursion depth exceeded`** at `dual_snake_cyberpunk.py:663` (`self.root.after(16, self._poll)`) across **Steps 18, 20, and 22** (by monkey-patching `root.after` to run synchronously), followed by `AttributeError: type object 'SnakeArenaGUI' has no attribute '_canvas'` at Step 28, ultimately hitting the context limit (`reason: max-tokens`).
+
+**Controlled Replay Conclusion**: KV-cache thrashing (`98.5% → 29.7%`) is strictly an orchestrator/harness threshold artifact (`auto-compaction` firing at `32,768` tokens while retained context + summary stays at `33K–37K`), whereas `1.7B`'s runtime Python monkey-patching failure mode is model-intrinsic and persists even at `99.8%` cache hit with compaction disabled.
+
 ---
 
 ## 7. Verification & Audit Sign-Off
