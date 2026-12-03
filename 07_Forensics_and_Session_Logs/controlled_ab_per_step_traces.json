@@ -1,0 +1,1511 @@
+{
+  "environment": {
+    "model": "Spark-X2.6-1.7B.Q8_0",
+    "gguf_sha256": "8d96279c95ae2be111576f3f599880598be0922efee15069b4d7e4dd96ef6ed4",
+    "llama_cpp_build": "b12839 (llama-b12839-bin-win-cuda-12.4-x64)",
+    "dsh_version": "0.2.3-alpha.3",
+    "contextWindow": 131072,
+    "maxTokens": 32768,
+    "defaultHeadroomTokens": 65536,
+    "sampling": {
+      "temp": 0.6,
+      "top_p": 0.95,
+      "repeat_penalty": 1.05
+    }
+  },
+  "runs": {
+    "run_a_orig_compact_on_ebf3121a": {
+      "totalSteps": 15,
+      "totalCompactionEvents": 19,
+      "finalTurnEndReason": {
+        "kind": "completed"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "inputTokens": 1314,
+          "cacheReadTokens": 10235,
+          "outputTokens": 303,
+          "totalTokens": 11852,
+          "cacheReadSharePct": 86.36,
+          "tools": [
+            "read"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 2,
+          "inputTokens": 10557,
+          "cacheReadTokens": 11851,
+          "outputTokens": 5388,
+          "totalTokens": 27796,
+          "cacheReadSharePct": 42.64,
+          "tools": [
+            "grep",
+            "grep",
+            "pwsh"
+          ],
+          "errors": [
+            "SyntaxError: unexpected EOF while parsing"
+          ],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 3,
+          "inputTokens": 395,
+          "cacheReadTokens": 27795,
+          "outputTokens": 1614,
+          "totalTokens": 29804,
+          "cacheReadSharePct": 93.26,
+          "tools": [
+            "pwsh",
+            "glob"
+          ],
+          "errors": [
+            "    import sys; print(sys.executable); try: import tkinter; print(\\ tkinter OK\\) except Exception as e: print(\\tkinter MISSING:\\, e) | SyntaxError: invalid syntax"
+          ],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 4,
+          "inputTokens": 90,
+          "cacheReadTokens": 29803,
+          "outputTokens": 119,
+          "totalTokens": 30012,
+          "cacheReadSharePct": 99.3,
+          "tools": [
+            "pwsh"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 5,
+          "inputTokens": 30,
+          "cacheReadTokens": 30011,
+          "outputTokens": 2201,
+          "totalTokens": 32242,
+          "cacheReadSharePct": 93.08,
+          "tools": [
+            "write"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 6,
+          "inputTokens": 377,
+          "cacheReadTokens": 31965,
+          "outputTokens": 99,
+          "totalTokens": 32441,
+          "cacheReadSharePct": 98.53,
+          "tools": [
+            "pwsh"
+          ],
+          "errors": [
+            "Traceback (most recent call last): | AttributeError: 'NoneType' object has no attribute '__dict__'. Did you mean: '__dir__'?"
+          ],
+          "compactionsAfterStep": [
+            "compaction/prune"
+          ]
+        },
+        {
+          "step": 7,
+          "inputTokens": 12677,
+          "cacheReadTokens": 11544,
+          "outputTokens": 937,
+          "totalTokens": 25158,
+          "cacheReadSharePct": 45.89,
+          "tools": [
+            "write"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 8,
+          "inputTokens": 102,
+          "cacheReadTokens": 25157,
+          "outputTokens": 196,
+          "totalTokens": 25455,
+          "cacheReadSharePct": 98.83,
+          "tools": [
+            "pwsh"
+          ],
+          "errors": [],
+          "compactionsAfterStep": [
+            "compaction/prune"
+          ]
+        },
+        {
+          "step": 9,
+          "inputTokens": 2242,
+          "cacheReadTokens": 25454,
+          "outputTokens": 1434,
+          "totalTokens": 29130,
+          "cacheReadSharePct": 87.38,
+          "tools": [
+            "read",
+            "read"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 10,
+          "inputTokens": 3450,
+          "cacheReadTokens": 29129,
+          "outputTokens": 447,
+          "totalTokens": 33026,
+          "cacheReadSharePct": 88.2,
+          "tools": [
+            "read"
+          ],
+          "errors": [],
+          "compactionsAfterStep": [
+            "compaction/start",
+            "compaction/end"
+          ]
+        },
+        {
+          "step": 11,
+          "inputTokens": 22311,
+          "cacheReadTokens": 10235,
+          "outputTokens": 1969,
+          "totalTokens": 34515,
+          "cacheReadSharePct": 29.65,
+          "tools": [
+            "read"
+          ],
+          "errors": [],
+          "compactionsAfterStep": [
+            "compaction/prune",
+            "compaction/start",
+            "compaction/end"
+          ]
+        },
+        {
+          "step": 12,
+          "inputTokens": 21166,
+          "cacheReadTokens": 10235,
+          "outputTokens": 2759,
+          "totalTokens": 34160,
+          "cacheReadSharePct": 29.96,
+          "tools": [
+            "read"
+          ],
+          "errors": [],
+          "compactionsAfterStep": [
+            "compaction/prune",
+            "compaction/start",
+            "compaction/end",
+            "compaction/start",
+            "compaction/end:error"
+          ]
+        },
+        {
+          "step": 13,
+          "inputTokens": 22854,
+          "cacheReadTokens": 11399,
+          "outputTokens": 2785,
+          "totalTokens": 37038,
+          "cacheReadSharePct": 30.78,
+          "tools": [
+            "read"
+          ],
+          "errors": [],
+          "compactionsAfterStep": [
+            "compaction/prune",
+            "compaction/start",
+            "compaction/end",
+            "compaction/start",
+            "compaction/end:error"
+          ]
+        },
+        {
+          "step": 14,
+          "inputTokens": 20872,
+          "cacheReadTokens": 11799,
+          "outputTokens": 141,
+          "totalTokens": 32812,
+          "cacheReadSharePct": 35.96,
+          "tools": [
+            "read"
+          ],
+          "errors": [],
+          "compactionsAfterStep": [
+            "compaction/start",
+            "compaction/end:error"
+          ]
+        },
+        {
+          "step": 15,
+          "inputTokens": 1607,
+          "cacheReadTokens": 32811,
+          "outputTokens": 10068,
+          "totalTokens": 44486,
+          "cacheReadSharePct": 73.76,
+          "tools": [],
+          "errors": [],
+          "compactionsAfterStep": []
+        }
+      ]
+    },
+    "run_b_orig_compact_off_58282ae4": {
+      "totalSteps": 3,
+      "totalCompactionEvents": 0,
+      "finalTurnEndReason": {
+        "kind": "completed"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "inputTokens": 103,
+          "cacheReadTokens": 11446,
+          "outputTokens": 308,
+          "totalTokens": 11857,
+          "cacheReadSharePct": 96.53,
+          "tools": [
+            "read"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 2,
+          "inputTokens": 10557,
+          "cacheReadTokens": 11856,
+          "outputTokens": 2232,
+          "totalTokens": 24645,
+          "cacheReadSharePct": 48.11,
+          "tools": [
+            "grep",
+            "grep"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 3,
+          "inputTokens": 599,
+          "cacheReadTokens": 24644,
+          "outputTokens": 3973,
+          "totalTokens": 29216,
+          "cacheReadSharePct": 84.35,
+          "tools": [],
+          "errors": [],
+          "compactionsAfterStep": []
+        }
+      ]
+    },
+    "run_c_forced_compact_off_681a554a": {
+      "totalSteps": 29,
+      "totalCompactionEvents": 0,
+      "finalTurnEndReason": {
+        "kind": "max-tokens"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "inputTokens": 1387,
+          "cacheReadTokens": 10235,
+          "outputTokens": 349,
+          "totalTokens": 11971,
+          "cacheReadSharePct": 85.5,
+          "tools": [
+            "read",
+            "glob"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 2,
+          "inputTokens": 10901,
+          "cacheReadTokens": 11970,
+          "outputTokens": 243,
+          "totalTokens": 23114,
+          "cacheReadSharePct": 51.79,
+          "tools": [
+            "read",
+            "pwsh"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 3,
+          "inputTokens": 1959,
+          "cacheReadTokens": 23113,
+          "outputTokens": 1156,
+          "totalTokens": 26228,
+          "cacheReadSharePct": 88.12,
+          "tools": [
+            "todo_write",
+            "pwsh"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 4,
+          "inputTokens": 51,
+          "cacheReadTokens": 26227,
+          "outputTokens": 6097,
+          "totalTokens": 32375,
+          "cacheReadSharePct": 81.01,
+          "tools": [
+            "write"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 5,
+          "inputTokens": 105,
+          "cacheReadTokens": 32374,
+          "outputTokens": 105,
+          "totalTokens": 32584,
+          "cacheReadSharePct": 99.36,
+          "tools": [
+            "pwsh"
+          ],
+          "errors": [
+            "Traceback (most recent call last): | AttributeError: 'NoneType' object has no attribute 'is_alive'"
+          ],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 6,
+          "inputTokens": 2546,
+          "cacheReadTokens": 32583,
+          "outputTokens": 3278,
+          "totalTokens": 38407,
+          "cacheReadSharePct": 84.84,
+          "tools": [
+            "write"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 7,
+          "inputTokens": 3390,
+          "cacheReadTokens": 35124,
+          "outputTokens": 190,
+          "totalTokens": 38704,
+          "cacheReadSharePct": 90.75,
+          "tools": [
+            "pwsh"
+          ],
+          "errors": [
+            "Traceback (most recent call last): | NameError: name 'q1_pass' is not defined. Did you mean: 'q1a_pass'?"
+          ],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 8,
+          "inputTokens": 1297,
+          "cacheReadTokens": 38703,
+          "outputTokens": 2278,
+          "totalTokens": 42278,
+          "cacheReadSharePct": 91.54,
+          "tools": [
+            "write"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 9,
+          "inputTokens": 102,
+          "cacheReadTokens": 42277,
+          "outputTokens": 100,
+          "totalTokens": 42479,
+          "cacheReadSharePct": 99.52,
+          "tools": [
+            "pwsh"
+          ],
+          "errors": [
+            "Traceback (most recent call last): | AttributeError: 'Thread' object has no attribute 'get_name'. Did you mean: 'getName'?"
+          ],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 10,
+          "inputTokens": 181,
+          "cacheReadTokens": 42478,
+          "outputTokens": 189,
+          "totalTokens": 42848,
+          "cacheReadSharePct": 99.14,
+          "tools": [
+            "edit"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 11,
+          "inputTokens": 84,
+          "cacheReadTokens": 42847,
+          "outputTokens": 100,
+          "totalTokens": 43031,
+          "cacheReadSharePct": 99.57,
+          "tools": [
+            "pwsh"
+          ],
+          "errors": [
+            "Traceback (most recent call last): | AttributeError: '_tkinter.tkapp' object has no attribute 'after_count'"
+          ],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 12,
+          "inputTokens": 277,
+          "cacheReadTokens": 43030,
+          "outputTokens": 533,
+          "totalTokens": 43840,
+          "cacheReadSharePct": 98.15,
+          "tools": [
+            "write"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 13,
+          "inputTokens": 102,
+          "cacheReadTokens": 43839,
+          "outputTokens": 100,
+          "totalTokens": 44041,
+          "cacheReadSharePct": 99.54,
+          "tools": [
+            "pwsh"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 14,
+          "inputTokens": 118,
+          "cacheReadTokens": 44040,
+          "outputTokens": 1055,
+          "totalTokens": 45213,
+          "cacheReadSharePct": 97.41,
+          "tools": [
+            "write"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 15,
+          "inputTokens": 101,
+          "cacheReadTokens": 45212,
+          "outputTokens": 100,
+          "totalTokens": 45413,
+          "cacheReadSharePct": 99.56,
+          "tools": [
+            "pwsh"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 16,
+          "inputTokens": 15,
+          "cacheReadTokens": 45412,
+          "outputTokens": 1971,
+          "totalTokens": 47398,
+          "cacheReadSharePct": 95.81,
+          "tools": [
+            "pwsh"
+          ],
+          "errors": [
+            "Traceback (most recent call last): | AttributeError: module 'm' has no attribute 'tk'"
+          ],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 17,
+          "inputTokens": 67,
+          "cacheReadTokens": 47397,
+          "outputTokens": 1379,
+          "totalTokens": 48843,
+          "cacheReadSharePct": 97.04,
+          "tools": [
+            "write"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 18,
+          "inputTokens": 102,
+          "cacheReadTokens": 48842,
+          "outputTokens": 103,
+          "totalTokens": 49047,
+          "cacheReadSharePct": 99.58,
+          "tools": [
+            "pwsh"
+          ],
+          "errors": [
+            "RecursionError: maximum recursion depth exceeded"
+          ],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 19,
+          "inputTokens": 23681,
+          "cacheReadTokens": 49046,
+          "outputTokens": 827,
+          "totalTokens": 73554,
+          "cacheReadSharePct": 66.68,
+          "tools": [
+            "write"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 20,
+          "inputTokens": 102,
+          "cacheReadTokens": 73553,
+          "outputTokens": 103,
+          "totalTokens": 73758,
+          "cacheReadSharePct": 99.72,
+          "tools": [
+            "pwsh"
+          ],
+          "errors": [
+            "RecursionError: maximum recursion depth exceeded"
+          ],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 21,
+          "inputTokens": 23689,
+          "cacheReadTokens": 73757,
+          "outputTokens": 598,
+          "totalTokens": 98044,
+          "cacheReadSharePct": 75.23,
+          "tools": [
+            "write"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 22,
+          "inputTokens": 102,
+          "cacheReadTokens": 98043,
+          "outputTokens": 102,
+          "totalTokens": 98247,
+          "cacheReadSharePct": 99.79,
+          "tools": [
+            "pwsh"
+          ],
+          "errors": [
+            "RecursionError: maximum recursion depth exceeded"
+          ],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 23,
+          "inputTokens": 23684,
+          "cacheReadTokens": 98246,
+          "outputTokens": 2592,
+          "totalTokens": 124522,
+          "cacheReadSharePct": 78.9,
+          "tools": [
+            "write"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 24,
+          "inputTokens": 102,
+          "cacheReadTokens": 124521,
+          "outputTokens": 103,
+          "totalTokens": 124726,
+          "cacheReadSharePct": 99.84,
+          "tools": [
+            "pwsh"
+          ],
+          "errors": [
+            "Traceback (most recent call last): | _tkinter.TclError: can't invoke \"destroy\" command: application has been destroyed"
+          ],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 25,
+          "inputTokens": 241,
+          "cacheReadTokens": 124725,
+          "outputTokens": 3295,
+          "totalTokens": 128261,
+          "cacheReadSharePct": 97.24,
+          "tools": [
+            "write"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 26,
+          "inputTokens": 105,
+          "cacheReadTokens": 128260,
+          "outputTokens": 114,
+          "totalTokens": 128479,
+          "cacheReadSharePct": 99.83,
+          "tools": [
+            "pwsh"
+          ],
+          "errors": [
+            "Traceback (most recent call last): | _tkinter.TclError: can't invoke \"destroy\" command: application has been destroyed"
+          ],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 27,
+          "inputTokens": 369,
+          "cacheReadTokens": 128478,
+          "outputTokens": 1787,
+          "totalTokens": 130634,
+          "cacheReadSharePct": 98.35,
+          "tools": [
+            "write"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 28,
+          "inputTokens": 101,
+          "cacheReadTokens": 130633,
+          "outputTokens": 99,
+          "totalTokens": 130833,
+          "cacheReadSharePct": 99.85,
+          "tools": [
+            "pwsh"
+          ],
+          "errors": [
+            "Traceback (most recent call last): | AttributeError: type object 'SnakeArenaGUI' has no attribute '_canvas'"
+          ],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 29,
+          "inputTokens": 171,
+          "cacheReadTokens": 130832,
+          "outputTokens": 69,
+          "totalTokens": 131072,
+          "cacheReadSharePct": 99.82,
+          "tools": [],
+          "errors": [],
+          "compactionsAfterStep": []
+        }
+      ]
+    },
+    "run_d_forced_compact_on_f51034d7": {
+      "totalSteps": 50,
+      "totalCompactionEvents": 82,
+      "finalTurnEndReason": {
+        "kind": "aborted",
+        "reason": {
+          "kind": "user"
+        }
+      },
+      "steps": [
+        {
+          "step": 1,
+          "inputTokens": 11573,
+          "cacheReadTokens": 0,
+          "outputTokens": 402,
+          "totalTokens": 11975,
+          "cacheReadSharePct": 0.0,
+          "tools": [
+            "read",
+            "glob"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 2,
+          "inputTokens": 10568,
+          "cacheReadTokens": 11974,
+          "outputTokens": 807,
+          "totalTokens": 23349,
+          "cacheReadSharePct": 51.28,
+          "tools": [
+            "todo_write",
+            "pwsh"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 3,
+          "inputTokens": 160,
+          "cacheReadTokens": 23280,
+          "outputTokens": 390,
+          "totalTokens": 23830,
+          "cacheReadSharePct": 97.69,
+          "tools": [
+            "pwsh"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 4,
+          "inputTokens": 42,
+          "cacheReadTokens": 23829,
+          "outputTokens": 3964,
+          "totalTokens": 27835,
+          "cacheReadSharePct": 85.61,
+          "tools": [
+            "pwsh"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 5,
+          "inputTokens": 17,
+          "cacheReadTokens": 27834,
+          "outputTokens": 3543,
+          "totalTokens": 31394,
+          "cacheReadSharePct": 88.66,
+          "tools": [
+            "write"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 6,
+          "inputTokens": 106,
+          "cacheReadTokens": 31393,
+          "outputTokens": 412,
+          "totalTokens": 31911,
+          "cacheReadSharePct": 98.38,
+          "tools": [
+            "edit"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 7,
+          "inputTokens": 88,
+          "cacheReadTokens": 31910,
+          "outputTokens": 1552,
+          "totalTokens": 33550,
+          "cacheReadSharePct": 95.11,
+          "tools": [
+            "write"
+          ],
+          "errors": [],
+          "compactionsAfterStep": [
+            "compaction/prune"
+          ]
+        },
+        {
+          "step": 8,
+          "inputTokens": 13248,
+          "cacheReadTokens": 11568,
+          "outputTokens": 310,
+          "totalTokens": 25126,
+          "cacheReadSharePct": 46.04,
+          "tools": [
+            "read"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 9,
+          "inputTokens": 4118,
+          "cacheReadTokens": 25125,
+          "outputTokens": 107,
+          "totalTokens": 29350,
+          "cacheReadSharePct": 85.6,
+          "tools": [
+            "read"
+          ],
+          "errors": [],
+          "compactionsAfterStep": [
+            "compaction/prune",
+            "compaction/prune"
+          ]
+        },
+        {
+          "step": 10,
+          "inputTokens": 3911,
+          "cacheReadTokens": 24811,
+          "outputTokens": 128,
+          "totalTokens": 28850,
+          "cacheReadSharePct": 86.0,
+          "tools": [
+            "read"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 11,
+          "inputTokens": 3276,
+          "cacheReadTokens": 28849,
+          "outputTokens": 431,
+          "totalTokens": 32556,
+          "cacheReadSharePct": 88.61,
+          "tools": [
+            "read"
+          ],
+          "errors": [],
+          "compactionsAfterStep": [
+            "compaction/prune"
+          ]
+        },
+        {
+          "step": 12,
+          "inputTokens": 3430,
+          "cacheReadTokens": 28717,
+          "outputTokens": 392,
+          "totalTokens": 32539,
+          "cacheReadSharePct": 88.25,
+          "tools": [
+            "grep"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 13,
+          "inputTokens": 84,
+          "cacheReadTokens": 32538,
+          "outputTokens": 122,
+          "totalTokens": 32744,
+          "cacheReadSharePct": 99.37,
+          "tools": [
+            "read"
+          ],
+          "errors": [],
+          "compactionsAfterStep": [
+            "compaction/start",
+            "compaction/end"
+          ]
+        },
+        {
+          "step": 14,
+          "inputTokens": 21845,
+          "cacheReadTokens": 10235,
+          "outputTokens": 1875,
+          "totalTokens": 33955,
+          "cacheReadSharePct": 30.14,
+          "tools": [
+            "write"
+          ],
+          "errors": [],
+          "compactionsAfterStep": [
+            "compaction/start",
+            "compaction/end:error"
+          ]
+        },
+        {
+          "step": 15,
+          "inputTokens": 107,
+          "cacheReadTokens": 33954,
+          "outputTokens": 619,
+          "totalTokens": 34680,
+          "cacheReadSharePct": 97.91,
+          "tools": [
+            "read"
+          ],
+          "errors": [],
+          "compactionsAfterStep": [
+            "compaction/start",
+            "compaction/end"
+          ]
+        },
+        {
+          "step": 16,
+          "inputTokens": 21270,
+          "cacheReadTokens": 10235,
+          "outputTokens": 110,
+          "totalTokens": 31615,
+          "cacheReadSharePct": 32.37,
+          "tools": [
+            "read"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 17,
+          "inputTokens": 803,
+          "cacheReadTokens": 31614,
+          "outputTokens": 250,
+          "totalTokens": 32667,
+          "cacheReadSharePct": 96.78,
+          "tools": [
+            "read"
+          ],
+          "errors": [],
+          "compactionsAfterStep": [
+            "compaction/start",
+            "compaction/end:error"
+          ]
+        },
+        {
+          "step": 18,
+          "inputTokens": 771,
+          "cacheReadTokens": 32666,
+          "outputTokens": 109,
+          "totalTokens": 33546,
+          "cacheReadSharePct": 97.38,
+          "tools": [
+            "grep"
+          ],
+          "errors": [],
+          "compactionsAfterStep": [
+            "compaction/start",
+            "compaction/end",
+            "compaction/start",
+            "compaction/end"
+          ]
+        },
+        {
+          "step": 19,
+          "inputTokens": 23423,
+          "cacheReadTokens": 10235,
+          "outputTokens": 1963,
+          "totalTokens": 35621,
+          "cacheReadSharePct": 28.73,
+          "tools": [
+            "write"
+          ],
+          "errors": [],
+          "compactionsAfterStep": [
+            "compaction/start",
+            "compaction/end"
+          ]
+        },
+        {
+          "step": 20,
+          "inputTokens": 21878,
+          "cacheReadTokens": 10235,
+          "outputTokens": 633,
+          "totalTokens": 32746,
+          "cacheReadSharePct": 31.26,
+          "tools": [
+            "pwsh"
+          ],
+          "errors": [],
+          "compactionsAfterStep": [
+            "compaction/start",
+            "compaction/end"
+          ]
+        },
+        {
+          "step": 21,
+          "inputTokens": 22384,
+          "cacheReadTokens": 10235,
+          "outputTokens": 550,
+          "totalTokens": 33169,
+          "cacheReadSharePct": 30.86,
+          "tools": [
+            "pwsh"
+          ],
+          "errors": [
+            "SyntaxError: unexpected EOF while parsing"
+          ],
+          "compactionsAfterStep": [
+            "compaction/start",
+            "compaction/end:error"
+          ]
+        },
+        {
+          "step": 22,
+          "inputTokens": 652,
+          "cacheReadTokens": 32614,
+          "outputTokens": 654,
+          "totalTokens": 33920,
+          "cacheReadSharePct": 96.15,
+          "tools": [
+            "pwsh"
+          ],
+          "errors": [
+            "SyntaxError: unexpected EOF while parsing"
+          ],
+          "compactionsAfterStep": [
+            "compaction/start",
+            "compaction/end"
+          ]
+        },
+        {
+          "step": 23,
+          "inputTokens": 22178,
+          "cacheReadTokens": 10235,
+          "outputTokens": 871,
+          "totalTokens": 33284,
+          "cacheReadSharePct": 30.75,
+          "tools": [
+            "pwsh"
+          ],
+          "errors": [
+            "Traceback (most recent call last): | ModuleNotFoundError: No module named 'dual_snake_cyberpunk'"
+          ],
+          "compactionsAfterStep": [
+            "compaction/start",
+            "compaction/end",
+            "compaction/start",
+            "compaction/end:error"
+          ]
+        },
+        {
+          "step": 24,
+          "inputTokens": 21665,
+          "cacheReadTokens": 11770,
+          "outputTokens": 565,
+          "totalTokens": 34000,
+          "cacheReadSharePct": 34.62,
+          "tools": [
+            "pwsh"
+          ],
+          "errors": [],
+          "compactionsAfterStep": [
+            "compaction/start",
+            "compaction/end:error"
+          ]
+        },
+        {
+          "step": 25,
+          "inputTokens": 582,
+          "cacheReadTokens": 33999,
+          "outputTokens": 406,
+          "totalTokens": 34987,
+          "cacheReadSharePct": 97.18,
+          "tools": [
+            "pwsh"
+          ],
+          "errors": [
+            "Traceback (most recent call last): | ModuleNotFoundError: No module named 'dual_snake_cyberpunk'"
+          ],
+          "compactionsAfterStep": [
+            "compaction/start",
+            "compaction/end",
+            "compaction/start",
+            "compaction/end"
+          ]
+        },
+        {
+          "step": 26,
+          "inputTokens": 23009,
+          "cacheReadTokens": 10235,
+          "outputTokens": 858,
+          "totalTokens": 34102,
+          "cacheReadSharePct": 30.01,
+          "tools": [
+            "read"
+          ],
+          "errors": [],
+          "compactionsAfterStep": [
+            "compaction/start",
+            "compaction/end"
+          ]
+        },
+        {
+          "step": 27,
+          "inputTokens": 21944,
+          "cacheReadTokens": 10235,
+          "outputTokens": 337,
+          "totalTokens": 32516,
+          "cacheReadSharePct": 31.48,
+          "tools": [
+            "pwsh"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 28,
+          "inputTokens": 18,
+          "cacheReadTokens": 32508,
+          "outputTokens": 115,
+          "totalTokens": 32641,
+          "cacheReadSharePct": 99.59,
+          "tools": [
+            "pwsh"
+          ],
+          "errors": [
+            "Traceback (most recent call last): | ModuleNotFoundError: No module named 'dual_snake_cyberpunk'"
+          ],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 29,
+          "inputTokens": 150,
+          "cacheReadTokens": 32640,
+          "outputTokens": 597,
+          "totalTokens": 33387,
+          "cacheReadSharePct": 97.76,
+          "tools": [
+            "write"
+          ],
+          "errors": [],
+          "compactionsAfterStep": [
+            "compaction/start",
+            "compaction/end"
+          ]
+        },
+        {
+          "step": 30,
+          "inputTokens": 21714,
+          "cacheReadTokens": 10235,
+          "outputTokens": 259,
+          "totalTokens": 32208,
+          "cacheReadSharePct": 31.78,
+          "tools": [
+            "write"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 31,
+          "inputTokens": 103,
+          "cacheReadTokens": 32207,
+          "outputTokens": 127,
+          "totalTokens": 32437,
+          "cacheReadSharePct": 99.29,
+          "tools": [
+            "pwsh"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 32,
+          "inputTokens": 475,
+          "cacheReadTokens": 32436,
+          "outputTokens": 1634,
+          "totalTokens": 34545,
+          "cacheReadSharePct": 93.89,
+          "tools": [
+            "write"
+          ],
+          "errors": [],
+          "compactionsAfterStep": [
+            "compaction/start",
+            "compaction/end",
+            "compaction/start",
+            "compaction/end:error"
+          ]
+        },
+        {
+          "step": 33,
+          "inputTokens": 20416,
+          "cacheReadTokens": 12349,
+          "outputTokens": 104,
+          "totalTokens": 32869,
+          "cacheReadSharePct": 37.57,
+          "tools": [
+            "pwsh"
+          ],
+          "errors": [
+            "Traceback (most recent call last): | AttributeError: 'GameSnapshot' object has no attribute 'keys'"
+          ],
+          "compactionsAfterStep": [
+            "compaction/start",
+            "compaction/end"
+          ]
+        },
+        {
+          "step": 34,
+          "inputTokens": 23286,
+          "cacheReadTokens": 10235,
+          "outputTokens": 270,
+          "totalTokens": 33791,
+          "cacheReadSharePct": 30.29,
+          "tools": [
+            "edit"
+          ],
+          "errors": [],
+          "compactionsAfterStep": [
+            "compaction/start",
+            "compaction/end",
+            "compaction/start",
+            "compaction/end:error"
+          ]
+        },
+        {
+          "step": 35,
+          "inputTokens": 21486,
+          "cacheReadTokens": 12127,
+          "outputTokens": 144,
+          "totalTokens": 33757,
+          "cacheReadSharePct": 35.92,
+          "tools": [
+            "pwsh"
+          ],
+          "errors": [
+            "Traceback (most recent call last): | TypeError: 'function' object is not iterable"
+          ],
+          "compactionsAfterStep": [
+            "compaction/start",
+            "compaction/end"
+          ]
+        },
+        {
+          "step": 36,
+          "inputTokens": 22157,
+          "cacheReadTokens": 10235,
+          "outputTokens": 441,
+          "totalTokens": 32833,
+          "cacheReadSharePct": 31.17,
+          "tools": [
+            "grep"
+          ],
+          "errors": [],
+          "compactionsAfterStep": [
+            "compaction/start",
+            "compaction/end"
+          ]
+        },
+        {
+          "step": 37,
+          "inputTokens": 20965,
+          "cacheReadTokens": 10235,
+          "outputTokens": 104,
+          "totalTokens": 31304,
+          "cacheReadSharePct": 32.7,
+          "tools": [
+            "read"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 38,
+          "inputTokens": 676,
+          "cacheReadTokens": 31303,
+          "outputTokens": 431,
+          "totalTokens": 32410,
+          "cacheReadSharePct": 96.58,
+          "tools": [
+            "edit"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 39,
+          "inputTokens": 88,
+          "cacheReadTokens": 32409,
+          "outputTokens": 174,
+          "totalTokens": 32671,
+          "cacheReadSharePct": 99.2,
+          "tools": [
+            "read"
+          ],
+          "errors": [],
+          "compactionsAfterStep": [
+            "compaction/start",
+            "compaction/end"
+          ]
+        },
+        {
+          "step": 40,
+          "inputTokens": 22000,
+          "cacheReadTokens": 10235,
+          "outputTokens": 288,
+          "totalTokens": 32523,
+          "cacheReadSharePct": 31.47,
+          "tools": [
+            "edit"
+          ],
+          "errors": [],
+          "compactionsAfterStep": []
+        },
+        {
+          "step": 41,
+          "inputTokens": 88,
+          "cacheReadTokens": 32522,
+          "outputTokens": 304,
+          "totalTokens": 32914,
+          "cacheReadSharePct": 98.81,
+          "tools": [
+            "pwsh"
+          ],
+          "errors": [
+            "Traceback (most recent call last): | AttributeError: 'GameSnapshot' object has no attribute 'keys'"
+          ],
+          "compactionsAfterStep": [
+            "compaction/start",
+            "compaction/end",
+            "compaction/start",
+            "compaction/end"
+          ]
+        },
+        {
+          "step": 42,
+          "inputTokens": 22232,
+          "cacheReadTokens": 10235,
+          "outputTokens": 190,
+          "totalTokens": 32657,
+          "cacheReadSharePct": 31.34,
+          "tools": [
+            "read"
+          ],
+          "errors": [],
+          "compactionsAfterStep": [
+            "compaction/start",
+            "compaction/end:error"
+          ]
+        },
+        {
+          "step": 43,
+          "inputTokens": 370,
+          "cacheReadTokens": 32656,
+          "outputTokens": 451,
+          "totalTokens": 33477,
+          "cacheReadSharePct": 97.55,
+          "tools": [
+            "edit"
+          ],
+          "errors": [],
+          "compactionsAfterStep": [
+            "compaction/start",
+            "compaction/end",
+            "compaction/start",
+            "compaction/end:error"
+          ]
+        },
+        {
+          "step": 44,
+          "inputTokens": 21786,
+          "cacheReadTokens": 11808,
+          "outputTokens": 103,
+          "totalTokens": 33697,
+          "cacheReadSharePct": 35.04,
+          "tools": [
+            "pwsh"
+          ],
+          "errors": [
+            "Traceback (most recent call last): | AttributeError: 'GameSnapshot' object has no attribute 'keys'"
+          ],
+          "compactionsAfterStep": [
+            "compaction/start",
+            "compaction/end"
+          ]
+        },
+        {
+          "step": 45,
+          "inputTokens": 22120,
+          "cacheReadTokens": 10235,
+          "outputTokens": 199,
+          "totalTokens": 32554,
+          "cacheReadSharePct": 31.44,
+          "tools": [
+            "read"
+          ],
+          "errors": [],
+          "compactionsAfterStep": [
+            "compaction/start",
+            "compaction/end"
+          ]
+        },
+        {
+          "step": 46,
+          "inputTokens": 22609,
+          "cacheReadTokens": 10235,
+          "outputTokens": 1257,
+          "totalTokens": 34101,
+          "cacheReadSharePct": 30.01,
+          "tools": [
+            "write"
+          ],
+          "errors": [],
+          "compactionsAfterStep": [
+            "compaction/start",
+            "compaction/end",
+            "compaction/start",
+            "compaction/end"
+          ]
+        },
+        {
+          "step": 47,
+          "inputTokens": 22421,
+          "cacheReadTokens": 10235,
+          "outputTokens": 149,
+          "totalTokens": 32805,
+          "cacheReadSharePct": 31.2,
+          "tools": [
+            "pwsh"
+          ],
+          "errors": [
+            "Traceback (most recent call last): | AttributeError: 'GameSnapshot' object has no attribute 'keys'"
+          ],
+          "compactionsAfterStep": [
+            "compaction/start",
+            "compaction/end"
+          ]
+        },
+        {
+          "step": 48,
+          "inputTokens": 22548,
+          "cacheReadTokens": 10235,
+          "outputTokens": 192,
+          "totalTokens": 32975,
+          "cacheReadSharePct": 31.04,
+          "tools": [
+            "glob"
+          ],
+          "errors": [],
+          "compactionsAfterStep": [
+            "compaction/start",
+            "compaction/end:error"
+          ]
+        },
+        {
+          "step": 49,
+          "inputTokens": 17,
+          "cacheReadTokens": 32974,
+          "outputTokens": 108,
+          "totalTokens": 33099,
+          "cacheReadSharePct": 99.62,
+          "tools": [
+            "read"
+          ],
+          "errors": [],
+          "compactionsAfterStep": [
+            "compaction/start",
+            "compaction/end:error"
+          ]
+        },
+        {
+          "step": 50,
+          "inputTokens": 477,
+          "cacheReadTokens": 33098,
+          "outputTokens": 615,
+          "totalTokens": 34190,
+          "cacheReadSharePct": 96.81,
+          "tools": [
+            "edit"
+          ],
+          "errors": [],
+          "compactionsAfterStep": [
+            "compaction/start",
+            "compaction/end",
+            "compaction/start",
+            "compaction/end:error"
+          ]
+        }
+      ]
+    }
+  }
+}

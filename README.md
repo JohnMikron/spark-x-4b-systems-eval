@@ -89,8 +89,11 @@ Following maintainer feedback on [XHToken/Spark-X2.6#33](https://github.com/XHTo
 | **A** (`ebf3121a`) | **ON** (`auto: true`) | Exact Step-1 prompt | `prune` + 5× `start/end` (Steps 10–14) | `98.5%` (Step 6) → **`29.7%–36.0%`** (Steps 11–14) | None (3 one-off script errors resolved) | `completed` (15 steps) |
 | **B** (`58282ae4`) | **OFF** (`auto: false`) | Exact Step-1 prompt | **0** | `29,216` tok (`84.4%` at Step 3; `96.5%` Step 1) | None (static read/grep only) | `completed` (3 steps) |
 | **C** (`681a554a`) | **OFF** (`auto: false`) | Forced runtime `pwsh` verification | **0** | **`99.4%–99.8%`** up to **`131,072`** tok | `RecursionError` at `dual_snake_cyberpunk.py:663` (Steps 18, 20, 22) | `max-tokens` (29 steps) |
+| **D** (`f51034d7`) | **ON** (`auto: true`) | Forced runtime `pwsh` verification | **82** (`prune` + `start/end` thrashing) | `99.4%` (Step 13) → **`28.7%–37.6%`** (Steps 14–48) | Repeated `test_snapshot_render_loop.py` `GameSnapshot` error (Steps 33, 35, 41, 44, 47) | `aborted` by user at Step 50 (infinite loop) |
 
-**Result:** The KV-cache collapse (`98.5% → 29.7%`) is **100% caused by DSH auto-compaction thrashing** around `32,768` tokens (`131,072 − 32,768 − 65,536` default headroom), whereas `1.7B`'s Python monkey-patching loop persists even with compaction OFF and `99.8%` cache hit.
+Full per-step token, cache-read, compaction, and error traces for all four runs are published in [`07_Forensics_and_Session_Logs/controlled_ab_per_step_traces.json`](07_Forensics_and_Session_Logs/controlled_ab_per_step_traces.json).
+
+**Result:** Comparing **Run C vs Run D** on the exact same forced-runtime task isolates the root causes cleanly: the KV-cache collapse (`99.4% → 28.7%`) and compaction-amnesia loop are **100% caused by DSH auto-compaction thrashing** around `32,768` tokens (`131,072 − 32,768 − 65,536` default headroom), whereas `1.7B`'s Python monkey-patching failure mode persists even with compaction OFF and `99.8%` cache hit.
 
 ---
 

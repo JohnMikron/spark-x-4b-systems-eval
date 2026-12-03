@@ -332,8 +332,13 @@ Following maintainer triage on [XHToken/Spark-X2.6#33](https://github.com/XHToke
 * **Run C — Auto-Compaction OFF + Forced Runtime Python Verification (`auto: false`, Session `681a554a`)**:
   - `0` compactions; KV-cache hit rate remained at **`99.4% – 99.8%`** from Step 5 (`32,584` tokens) all the way to **`131,072` tokens at Step 29 (`99.8%` hit)**, confirming zero KV-cache collapse without compaction.
   - However, `1.7B` entered a repeated **`RecursionError: maximum recursion depth exceeded`** at `dual_snake_cyberpunk.py:663` (`self.root.after(16, self._poll)`) across **Steps 18, 20, and 22** (by monkey-patching `root.after` to run synchronously), followed by `AttributeError: type object 'SnakeArenaGUI' has no attribute '_canvas'` at Step 28, ultimately hitting the context limit (`reason: max-tokens`).
+* **Run D — Auto-Compaction ON + Forced Runtime Python Verification (`auto: true`, Session `f51034d7`)**:
+  - Reached `98.4%` hit at Step 6 (`31,911` tokens) and `99.4%` at Step 13 (`32,744` tokens), then entered chronic per-step compaction thrashing (**82 total compaction events**, including `summary is not smaller than the shadowed content` errors), crashing cache-read share to **`28.7% – 37.6%`** across Steps 14–48.
+  - Compaction amnesia caused `1.7B` to repeatedly re-run the same failing `test_snapshot_render_loop.py` (`GameSnapshot` attribute bug) across **Steps 33, 35, 41, 44, and 47**, looping until manually aborted at Step 50 (`reason: aborted`).
 
-**Controlled Replay Conclusion**: KV-cache thrashing (`98.5% → 29.7%`) is strictly an orchestrator/harness threshold artifact (`auto-compaction` firing at `32,768` tokens while retained context + summary stays at `33K–37K`), whereas `1.7B`'s runtime Python monkey-patching failure mode is model-intrinsic and persists even at `99.8%` cache hit with compaction disabled.
+Full per-step traces for Runs A–D are archived in `07_Forensics_and_Session_Logs/controlled_ab_per_step_traces.json`.
+
+**Controlled Replay Conclusion**: KV-cache thrashing (`99.4% → 28.7%`) and compaction amnesia are strictly orchestrator/harness threshold artifacts (`auto-compaction` firing at `32,768` tokens while retained context + summary stays at `31.6K–35.6K`), whereas `1.7B`'s runtime Python monkey-patching failure mode is model-intrinsic and persists even at `99.8%` cache hit with compaction disabled.
 
 ---
 
