@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "case_id": "seed42_json_invoice_256_high",
+    "seed": 42,
+    "mode": "high",
+    "max_tokens": 256,
+    "wall_s": 4.646,
+    "finish_reason": "length",
+    "predicted_n": 256,
+    "predicted_tps": 56.18,
+    "reasoning_chars": 709,
+    "content_chars": 0
+  },
+  "request": {
+    "model": "Spark-X2.6-4B",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Invoice INV-42 is paid and totals 18 USD. Return only a JSON object with keys invoice_id, amount_usd, and status. No markdown."
+      }
+    ],
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "max_tokens": 256,
+    "seed": 42,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": true,
+      "reasoning_effort": "high"
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "length",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "",
+          "reasoning_content": "The user wants a JSON object with keys invoice_id, amount_usd, and status.\nInvoice INV-42 is paid, totals 18 USD.\nSo:\ninvoice_id: \"INV-42\"\namount_usd: 18 (or \"18\"? Usually numeric, but let's use 18 or \"18\". Let's use 18 as number, or maybe \"18\" if string. The prompt says \"totals 18 USD\". I'll use 18 as a number, or \"18\". Let's use 18. Actually, JSON numbers are fine. Let's do 18.\nstatus: \"paid\"\n\nWait, let's just make it:\n{\"invoice_id\": \"INV-42\", \"amount_usd\": 18, \"status\": \"paid\"}\nOr amount_usd as string \"18\"? Usually amounts are numbers. Let's use 18.\nCheck constraints: \"Return only a JSON object with keys invoice_id, amount_usd, and status. No markdown.\"\n\nSo output exactly:\n{\"invoice_id\": \"INV-42\","
+        }
+      }
+    ],
+    "created": 1796826360,
+    "model": "D:\\ai_models\\.ollama\\models\\blobs\\sha256-145c2aa606820663f26ad530b8fc141ed885e2e9ca29f9be7c3bfe8931d58b81",
+    "system_fingerprint": "b12839-ec3dac264",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 256,
+      "prompt_tokens": 104,
+      "total_tokens": 360,
+      "prompt_tokens_details": {
+        "cached_tokens": 6
+      }
+    },
+    "id": "chatcmpl-kxICZtuB37ygCqysUI8ckPNe6EN4l05R",
+    "timings": {
+      "cache_n": 6,
+      "prompt_n": 98,
+      "prompt_ms": 93.036,
+      "prompt_per_token_ms": 0.9493469387755102,
+      "prompt_per_second": 1053.355690270433,
+      "predicted_n": 256,
+      "predicted_ms": 4539.057,
+      "predicted_per_token_ms": 17.800223529411763,
+      "predicted_per_second": 56.179069793571664
+    }
+  }
+}

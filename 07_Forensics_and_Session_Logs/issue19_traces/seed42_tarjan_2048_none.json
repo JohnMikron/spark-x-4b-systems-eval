@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "case_id": "seed42_tarjan_2048_none",
+    "seed": 42,
+    "mode": "none",
+    "max_tokens": 2048,
+    "wall_s": 8.897,
+    "finish_reason": "stop",
+    "predicted_n": 473,
+    "predicted_tps": 54.28,
+    "reasoning_chars": 0,
+    "content_chars": 1636
+  },
+  "request": {
+    "model": "Spark-X2.6-4B",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a single-file Python 3 function `solve(edges, n)` that finds all articulation points (cut vertices) in an undirected graph using Tarjan's algorithm, plus 3 quick assert tests. Keep it concise."
+      }
+    ],
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "max_tokens": 2048,
+    "seed": 42,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "```python\ndef solve(edges, n):\n    # Build adjacency list\n    adj = [[] for _ in range(n)]\n    for u, v in edges:\n        adj[u].append(v)\n        adj[v].append(u)\n    \n    # Tarjan's algorithm for articulation points\n    visited = [False] * n\n    disc = [0] * n          # Discovery time\n    low = [0] * n           # Lowest discovery time reachable\n    parent = [-1] * n\n    ap = [False] * n        # Articulation point flag\n    time = 0\n    \n    def dfs(u):\n        nonlocal time\n        visited[u] = True\n        disc[u] = low[u] = time\n        time += 1\n        children = 0\n        \n        for v in adj[u]:\n            if not visited[v]:\n                parent[v] = u\n                children += 1\n                dfs(v)\n                low[u] = min(low[u], low[v])\n                \n                # Root is articulation point if it has >1 child\n                if parent[u] == -1 and children > 1:\n                    ap[u] = True\n                \n                # Non-root is articulation point if it has a child with no back edge to ancestor\n                if parent[u] != -1 and low[v] >= disc[u]:\n                    ap[u] = True\n            elif v != parent[u]:\n                low[u] = min(low[u], disc[v])\n    \n    for i in range(n):\n        if not visited[i]:\n            dfs(i)\n    \n    return ap\n\n# Quick assert tests\nassert solve([(0,1),(1,2),(2,3)], 4) == [False, False, False, False]  # Tree: no articulation points\nassert solve([(0,1),(1,2),(2,0)], 3) == [False, True, False]  # Triangle: center is cut vertex\nassert solve([(0,1),(0,2),(0,3)], 4) == [True, False, False, False]  # Star: center is cut vertex\n```"
+        }
+      }
+    ],
+    "created": 1796826369,
+    "model": "D:\\ai_models\\.ollama\\models\\blobs\\sha256-145c2aa606820663f26ad530b8fc141ed885e2e9ca29f9be7c3bfe8931d58b81",
+    "system_fingerprint": "b12839-ec3dac264",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 473,
+      "prompt_tokens": 64,
+      "total_tokens": 537,
+      "prompt_tokens_details": {
+        "cached_tokens": 5
+      }
+    },
+    "id": "chatcmpl-eUVyibm1TL60cUdDJqG7n1Jv6PDycjsZ",
+    "timings": {
+      "cache_n": 5,
+      "prompt_n": 59,
+      "prompt_ms": 177.652,
+      "prompt_per_token_ms": 3.0110508474576267,
+      "prompt_per_second": 332.1099678022201,
+      "predicted_n": 473,
+      "predicted_ms": 8695.656,
+      "predicted_per_token_ms": 18.423000000000002,
+      "predicted_per_second": 54.2799761168105
+    }
+  }
+}

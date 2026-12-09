@@ -95,6 +95,19 @@ Full per-step token, cache-read, compaction, and error traces for all four runs 
 
 **Result:** Comparing **Run C vs Run D** on the exact same forced-runtime task isolates the root causes cleanly: the KV-cache collapse (`99.4% → 28.7%`) and compaction-amnesia loop are **100% caused by DSH auto-compaction thrashing** around `32,768` tokens (`131,072 − 32,768 − 65,536` default headroom), whereas `1.7B`'s Python monkey-patching failure mode persists even with compaction OFF and `99.8%` cache hit.
 
+### Follow-up: Upstream Verification for `Spark-X2.6` Issues `#19` & `#20` (Dec 8–9, 2026)
+
+Hardware-verified on Windows 11 Pro x64 (`i7-4930K`, `NVIDIA RTX 3060 12GB`, `CUDA 12.8`) with `Spark-X2.6-4B.Q8_0` (`sha256-145c2aa606820663f26ad530b8fc141ed885e2e9ca29f9be7c3bfe8931d58b81`) at `32,768` context (`-fa on -ctk f16 -ctv f16 --reasoning-format deepseek-legacy --jinja`):
+
+1. **Issue [#19](https://github.com/XHToken/Spark-X2.6/issues/19) — `none` / `low` / `high` Thinking Routing & 3-Seed Convergence (`llama.cpp b12839`):**
+   - Verified `chat_template_kwargs` routing (`none` = 0 reasoning chars; `low` & `high` produce distinct trajectories; `medium` rejected with HTTP 400 by the template).
+   - Tested Tarjan articulation-points coding at `max_tokens=8192` across 3 seeds (`42`, `43`, `44`): **`high` exhausted all `8,192` tokens inside `<think>` with `0` answer chars in 3/3 seeds**, while **`low` converged with full code in 2/3 seeds** (`4,257` and `6,042` tokens `stop`) and hit the `8,192` cap in `1/3` seeds (`44`).
+   - Full per-run `request` and `response` JSON traces (15 runs + `summary.json`) are archived in [`07_Forensics_and_Session_Logs/issue19_traces/`](07_Forensics_and_Session_Logs/issue19_traces/).
+
+2. **Issue [#20](https://github.com/XHToken/Spark-X2.6/issues/20) — `DSpark` Speculative Decoding & Compatibility (`XHToken/llama.cpp` `22c0ae1` vs. `b12839`):**
+   - **Compatibility:** Upstream `llama.cpp b12839` exits on draft load (`EXIT_CODE=1`, missing `blk.0.attn_q_norm.weight`) with `Spark-X2.6-4B-DSpark.gguf` (`sha256: 5f460ae36413609e3d1dd02ab6b5ac73ce0b7401569d934dce6e01116084f4b7`, `1,254,293,728` bytes / `1.168 GiB`); `XHToken/llama.cpp` (`22c0ae1871b60123c5afc008a78fe9c6fffa2858`) builds cleanly on Windows MSVC `19.44` after adding `#include <algorithm>` in `src/llama-context.cpp` and `-DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF`.
+   - **Throughput & No-Gain Boundary (`n-max=7`, `+1,703 MiB` VRAM):** Delivers **`1.99×–2.46×` decode speedup (`102–146 tok/s`)** on coding/reasoning (`145.95 tok/s` / `3.134s` vs `59.31 tok/s` / `8.208s` on Tarjan), while very short `23`-token JSON outputs see slower end-to-end wall time (`0.831s` vs `0.507s`). Benchmark JSONs & `b12839` repro log are archived in [`07_Forensics_and_Session_Logs/issue20_dspark/`](07_Forensics_and_Session_Logs/issue20_dspark/).
+
 ---
 
 ## Quick Verification

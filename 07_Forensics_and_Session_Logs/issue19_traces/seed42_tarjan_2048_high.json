@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "case_id": "seed42_tarjan_2048_high",
+    "seed": 42,
+    "mode": "high",
+    "max_tokens": 2048,
+    "wall_s": 38.074,
+    "finish_reason": "length",
+    "predicted_n": 2048,
+    "predicted_tps": 53.98,
+    "reasoning_chars": 5058,
+    "content_chars": 0
+  },
+  "request": {
+    "model": "Spark-X2.6-4B",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a single-file Python 3 function `solve(edges, n)` that finds all articulation points (cut vertices) in an undirected graph using Tarjan's algorithm, plus 3 quick assert tests. Keep it concise."
+      }
+    ],
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "max_tokens": 2048,
+    "seed": 42,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": true,
+      "reasoning_effort": "high"
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "length",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "",
+          "reasoning_content": "The user wants a single-file Python 3 function `solve(edges, n)` that finds all articulation points (cut vertices) in an undirected graph using Tarjan's algorithm, plus 3 quick assert tests. Keep it concise.\n\nLet's recall Tarjan's algorithm for articulation points.\n\nInput: `edges` is a list of edges (probably list of tuples (u, v)), `n` is the number of vertices (0 to n-1).\n\nWe need to build adjacency list.\n\nTarjan's algorithm:\n- `disc` = discovery time array, initialized to -1.\n- `low` = low link array, initially disc[i].\n- `visited` = boolean array, or just use disc to check -1.\n- `parent` = array to track parent in DFS tree.\n- `time` counter.\n\nArticulation points conditions:\n1. For root of DFS tree (parent[root] == -1): if it has more than one child in DFS tree, it's an articulation point.\n2. For non-root vertex u: if there exists a child v such that `low[v] >= disc[u]`, then u is an articulation point.\n\nImplementation details:\n- `adj = [[] for _ in range(n)]`\n- For each edge (u, v), add both directions.\n- `disc = [-1] * n`\n- `low = [0] * n`\n- `parent = [-1] * n`\n- `time = 0`\n- `ap = [False] * n`\n\nDFS function (recursive):\n```python\ndef dfs(u):\n    global time\n    children = 0\n    disc[u] = low[u] = time\n    time += 1\n    for v in adj[u]:\n        if disc[v] == -1:\n            parent[v] = u\n            children += 1\n            dfs(v)\n            low[u] = min(low[u], low[v])\n            if parent[u] == -1 and children > 1:\n                ap[u] = True\n            if parent[u] != -1 and low[v] >= disc[u]:\n                ap[u] = True\n        elif v != parent[u]:\n            low[u] = min(low[u], disc[v])\n```\nWait, careful: the condition `low[v] >= disc[u]` for non-root. But if we use `parent[u] != -1`, that's correct. However, what if there are multiple children? We set `ap[u] = True` if any child satisfies `low[v] >= disc[u]`. That's fine.\n\nBut wait: for root, we check `children > 1`. That's correct.\n\nEdge cases:\n- n = 0: return []\n- n = 1: no edges, no articulation points.\n- Disconnected graph: each component's root is checked.\n\nLet's test with a simple graph: n=3, edges = [(0,1), (1,2)].\nDFS from 0:\ndisc[0]=0, time=1.\nv=1: disc[1]=-1, parent[1]=0, children=1, dfs(1).\n  disc[1]=1, time=2.\n  v=0: disc[0]!=-1, v != parent[1] (0 != 0? no, v==parent, skip).\n  v=2: disc[2]=-1, parent[2]=1, children=1, dfs(2).\n    disc[2]=2, time=3.\n    v=1: disc[1]!=-1, v==parent, skip.\n  low[1] = min(low[1], low[2]) = min(1,2)=1.\n  parent[1]=0 != -1, low[2] >= disc[1]? 2 >= 1 yes -> ap[1]=True.\n  return to 0.\n  low[0] = min(low[0], low[1]) = min(0,1)=0.\n  parent[0]==-1, children=1, not >1, so ap[0] remains False.\nResult: ap = [False, True, False]. Correct: vertex 1 is cut vertex.\n\nAnother test: n=4, edges = [(0,1), (1,2), (2,3), (0,3)] (cycle).\nNo articulation points.\nDFS from 0:\ndisc[0]=0, time=1.\nv=1: dfs(1).\n  disc[1]=1, time=2.\n  v=0: skip.\n  v=2: dfs(2).\n    disc[2]=2, time=3.\n    v=1: skip.\n    v=3: dfs(3).\n      disc[3]=3, time=4.\n      v=2: skip.\n      v=0: disc[0]!=-1, v != parent[3] (0 != 2), so low[3] = min(low[3], disc[0]) = min(3,0)=0.\n    low[2] = min(low[2], low[3]) = min(2,0)=0.\n    parent[2]!= -1, low[3] >= disc[2]? 0 >= 2? No.\n  low[1] = min(low[1], low[2]) = min(1,0)=0.\n  parent[1]!= -1, low[2] >= disc[1]? 0 >= 1? No.\nlow[0] = min(low[0], low[1]) = min(0,0)=0.\nparent[0]==-1, children=1, not >1.\nap all False. Correct.\n\nAnother test: n=5, edges = [(0,1), (0,2), (1,2), (2,3), (3,4)].\nVertices 0,1,2 form a triangle (no cut), 2-3-4 is a path. 2 is cut vertex.\nDFS from 0:\ndisc[0]=0, time=1.\nv=1: dfs(1).\n  disc[1]=1, time=2.\n  v=0: skip.\n  v=2: dfs(2).\n    disc[2]=2, time=3.\n    v=0: disc[0]!=-1, v != parent[2] (0 != 1), low[2]=min(2,0)=0.\n    v=1: skip.\n    v=3: dfs(3).\n      disc[3]=3, time=4.\n      v=2: skip.\n      v=4: dfs(4).\n        disc[4]=4, time=5.\n        v=3: skip.\n      low[3]=min(3, low[4])=min(3,4)=3.\n      parent[3]!= -1, low[4] >= disc[3]? 4 >= 3 yes -> ap[3]=True? Wait, 3 is not a cut vertex. 3 has children? In DFS tree, 3's child is 4. low[4]=4 >= disc[3]=3, so condition says ap[3]=True. But 3 is not a cut vertex because removing 3 doesn't disconnect the graph? Wait, removing 3: 4 becomes disconnected from 0,1,2. So 3 IS a cut vertex! Yes, in a path 2-3-4, 3 is a cut vertex. So ap[3]=True is correct.\n    low[2] = min(low[2], low[3]) = min(0,3)=0.\n    parent[2]!= -1, low[3] >= disc[2]? 3 >= 2 yes -> ap[2]=True. Correct.\n    parent[1]!= -1, low[2] >= disc[1]? 0 >= 1 no.\n  low[0] = min(low[0], low[1]) = min(0,0)=0.\n  children=1, not >1.\nResult: ap[2]=True, ap[3]=True. Correct.\n\nWait, but what about vertex 0? In the triangle, 0 is not cut. Correct.\n\nNow, what about the root condition? If root has multiple children, it's cut. Example: n=3, edges = [(0,1), (0,2)]. Root 0 has children 1 and 2. ap[0]=True. Correct.\n\nBut what if the graph is just a single edge: n=2, edges=[(0,1)]. Root 0 has 1 child, not cut. ap[0]=False, ap[1]=False. Correct.\n\nNow, the function signature: `solve(edges, n)`. It should return a list of articulation points? The problem says \"finds"
+        }
+      }
+    ],
+    "created": 1796826446,
+    "model": "D:\\ai_models\\.ollama\\models\\blobs\\sha256-145c2aa606820663f26ad530b8fc141ed885e2e9ca29f9be7c3bfe8931d58b81",
+    "system_fingerprint": "b12839-ec3dac264",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 2048,
+      "prompt_tokens": 115,
+      "total_tokens": 2163,
+      "prompt_tokens_details": {
+        "cached_tokens": 6
+      }
+    },
+    "id": "chatcmpl-iY4O2yfn711BzUX5UhmhaRPEi6uU3tJN",
+    "timings": {
+      "cache_n": 6,
+      "prompt_n": 109,
+      "prompt_ms": 96.772,
+      "prompt_per_token_ms": 0.887816513761468,
+      "prompt_per_second": 1126.3588641342535,
+      "predicted_n": 2048,
+      "predicted_ms": 37923.723,
+      "predicted_per_token_ms": 18.526489008304836,
+      "predicted_per_second": 53.97676805096378
+    }
+  }
+}

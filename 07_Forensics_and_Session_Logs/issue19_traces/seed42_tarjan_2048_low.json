@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "case_id": "seed42_tarjan_2048_low",
+    "seed": 42,
+    "mode": "low",
+    "max_tokens": 2048,
+    "wall_s": 38.604,
+    "finish_reason": "length",
+    "predicted_n": 2048,
+    "predicted_tps": 53.24,
+    "reasoning_chars": 5441,
+    "content_chars": 0
+  },
+  "request": {
+    "model": "Spark-X2.6-4B",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Write a single-file Python 3 function `solve(edges, n)` that finds all articulation points (cut vertices) in an undirected graph using Tarjan's algorithm, plus 3 quick assert tests. Keep it concise."
+      }
+    ],
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "max_tokens": 2048,
+    "seed": 42,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": true,
+      "reasoning_effort": "low"
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "length",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "",
+          "reasoning_content": "The user wants a single-file Python 3 function `solve(edges, n)` that finds all articulation points (cut vertices) in an undirected graph using Tarjan's algorithm, plus 3 quick assert tests. Keep it concise.\n\nLet me recall Tarjan's algorithm for articulation points in an undirected graph:\n\n- Build adjacency list from edges.\n- Use DFS with discovery time (`disc`) and low-link values (`low`).\n- For root: if it has more than 1 child in DFS tree, it's an articulation point.\n- For non-root: if there's a child v such that `low[v] >= disc[u]`, then u is an articulation point.\n\nInput: `edges` is likely a list of edges (tuples), `n` is number of vertices (0 to n-1 or 1 to n? Usually 0-indexed). I'll assume vertices are 0..n-1.\n\nLet me write the function:\n\n```python\ndef solve(edges, n):\n    adj = [[] for _ in range(n)]\n    for u, v in edges:\n        adj[u].append(v)\n        adj[v].append(u)\n    disc = [-1] * n\n    low = [-1] * n\n    visited = [False] * n\n    is_ap = [False] * n\n    parent = [-1] * n\n    time = 0\n\n    def dfs(u):\n        nonlocal time\n        visited[u] = True\n        disc[u] = low[u] = time\n        time += 1\n        child_count = 0\n        for v in adj[u]:\n            if not visited[v]:\n                parent[v] = u\n                child_count += 1\n                dfs(v)\n                low[u] = min(low[u], low[v])\n                if parent[u] == -1 and child_count > 1:\n                    is_ap[u] = True\n                if parent[u] != -1 and low[v] >= disc[u]:\n                    is_ap[u] = True\n            elif v != parent[u]:\n                low[u] = min(low[u], disc[v])\n\n    for i in range(n):\n        if not visited[i]:\n            dfs(i)\n\n    return [i for i in range(n) if is_ap[i]]\n```\n\nWait, there's a subtlety: for the root, the condition `parent[u] == -1 and child_count > 1` works. For non-root, `low[v] >= disc[u]`.\n\nOne edge case: if n == 0 or n == 1, return [].\n\nAlso, need to handle the case where there are no edges.\n\nLet me also make sure the recursion depth is fine. For large graphs, recursion might hit limits, but for a concise solution, iterative DFS might be better, but Tarjan's is naturally recursive. I'll keep recursive but maybe mention. Actually, to be safe and concise, I could use iterative, but recursive is standard and concise. Let's keep recursive.\n\nNow the 3 assert tests:\n\nTest 1: Simple path graph (n=4, edges: (0,1),(1,2),(2,3)). Articulation points: 1 and 2.\n```python\nassert solve([(0,1),(1,2),(2,3)], 4) == [1, 2]\n```\n\nTest 2: Triangle (n=3, edges: (0,1),(1,2),(2,0)). No articulation points.\n```python\nassert solve([(0,1),(1,2),(2,0)], 3) == []\n```\n\nTest 3: Two triangles connected by a bridge vertex (n=5, edges: (0,1),(1,2),(2,0),(2,3),(3,4),(4,2)). Vertex 2 is articulation point.\n```python\nassert solve([(0,1),(1,2),(2,0),(2,3),(3,4),(4,2)], 5) == [2]\n```\n\nLet me verify test 3: vertices 0,1,2 form a triangle; 2,3,4 form a triangle; connected only at 2. So 2 is cut vertex. Yes.\n\nTest 1: path 0-1-2-3. 1 is cut (removing it disconnects 0 from rest), 2 is cut (disconnects 3). Root is 0 (if start from 0), child_count of root is 1, so 0 not cut. Correct.\n\nTest 2: triangle, no cut vertices. Correct.\n\nLet me check the algorithm on test 1:\n- Start at 0: disc[0]=0, low[0]=0, child_count=0.\n- Go to 1: disc[1]=1, low[1]=1, child_count=1.\n- Go to 2: disc[2]=2, low[2]=2, child_count=1.\n- Go to 3: disc[3]=3, low[3]=3, child_count=1. No children, backtrack.\n- Back at 2: low[2] = min(2, low[3]=3) = 2. parent[2]!= -1, low[3]=3 >= disc[2]=2 -> is_ap[2]=True.\n- Back at 1: low[1] = min(1, low[2]=2) = 1. parent[1]!= -1, low[2]=2 >= disc[1]=1 -> is_ap[1]=True.\n- Back at 0: child_count=1, parent[0]==-1, child_count>1? No. So 0 not cut.\n- Return [1,2]. Correct.\n\nTest 3:\n- Start at 0: disc[0]=0, low[0]=0.\n- Go to 1: disc[1]=1, low[1]=1.\n- Go to 2: disc[2]=2, low[2]=2.\n- Go to 0: visited, 0 != parent[2] (parent[2]=1), so low[2] = min(2, disc[0]=0) = 0.\n- Back at 2: low[2]=0. parent[2]=1 != -1, low[1]? Wait, we're backtracking. Let's trace properly.\n\nActually, from 2, neighbors: 0, 3, 4.\n- Visit 0: visited, 0 != parent[2] (1), so low[2] = min(low[2]=2, disc[0]=0) = 0.\n- Visit 3: not visited. disc[3]=3, low[3]=3.\n- Visit 4: not visited. disc[4]=4, low[4]=4.\n- 4's neighbor 2: visited, 2 == parent[4], skip.\n- Back at 4: no other neighbors. low[4]=4.\n- Back at 3: low[3] = min(3, low[4]=4) = 3. parent[3]=2 != -1, low[4]=4 >= disc[3]=3 -> is_ap[3]=True? Wait, that's wrong! 3 is not an articulation point in this graph.\n\nWait, let's re-examine. The graph is triangle 0-1-2 and triangle 2-3-4, connected at 2. Vertex 3 has neighbors 2 and 4. In the DFS tree, if we go 0-1-2-3-4, then 3's child is 4. low[4]=4 >= disc[3]=3, so algorithm would mark 3 as articulation point. But that's incorrect!\n\nAh, I see the issue. In the triangle 2-3-4, vertex 3 can reach vertex 2 via 4 (since 4 is connected to 2). So low[3] should be 2, not 3. Let's trace:\n\n- 3's neighbors: 2 and 4.\n- Visit 4 first: disc[4]=4, low[4]=4.\n- 4's neighbors: 2 and 3. 2 is visited, 3 is parent, so no back edges.\n- Back at 4: low[4]=4.\n- Back at 3: now visit 2: visited, 2 != parent[3] (parent[3]=2? Wait, parent[3] is 2, so 2 is parent. So when at 3, neighbor 2 is parent, skip. Neighbor 4 visited, 4 != parent[3] (2), so low[3] = min(low[3]=3, disc[4]=4) = 3.\n\nWait, that gives low[3]=3. But 3 can reach 2 via 4? No, 4 is connected to 2, but 4's only other neighbor is 3. So from 3, to reach"
+        }
+      }
+    ],
+    "created": 1796826408,
+    "model": "D:\\ai_models\\.ollama\\models\\blobs\\sha256-145c2aa606820663f26ad530b8fc141ed885e2e9ca29f9be7c3bfe8931d58b81",
+    "system_fingerprint": "b12839-ec3dac264",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 2048,
+      "prompt_tokens": 115,
+      "total_tokens": 2163,
+      "prompt_tokens_details": {
+        "cached_tokens": 60
+      }
+    },
+    "id": "chatcmpl-S140DFjxk0n9n8Ai2K27DlZQPYKYAImI",
+    "timings": {
+      "cache_n": 60,
+      "prompt_n": 55,
+      "prompt_ms": 92.25,
+      "prompt_per_token_ms": 1.6772727272727272,
+      "prompt_per_second": 596.2059620596206,
+      "predicted_n": 2048,
+      "predicted_ms": 38450.801,
+      "predicted_per_token_ms": 18.783977039570104,
+      "predicted_per_second": 53.23686234780909
+    }
+  }
+}

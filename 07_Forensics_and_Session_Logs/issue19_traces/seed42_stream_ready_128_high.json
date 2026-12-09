@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "case_id": "seed42_stream_ready_128_high",
+    "seed": 42,
+    "mode": "high",
+    "max_tokens": 128,
+    "wall_s": 0.533,
+    "finish_reason": "stop",
+    "predicted_n": 25,
+    "predicted_tps": 56.4,
+    "reasoning_chars": 80,
+    "content_chars": 12
+  },
+  "request": {
+    "model": "Spark-X2.6-4B",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Reply with only the exact token STREAM_READY."
+      }
+    ],
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "max_tokens": 128,
+    "seed": 42,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": true,
+      "reasoning_effort": "high"
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "STREAM_READY",
+          "reasoning_content": "We need answer exact token STREAM_READY. Need comply only exact token. No extra."
+        }
+      }
+    ],
+    "created": 1796826353,
+    "model": "D:\\ai_models\\.ollama\\models\\blobs\\sha256-145c2aa606820663f26ad530b8fc141ed885e2e9ca29f9be7c3bfe8931d58b81",
+    "system_fingerprint": "b12839-ec3dac264",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 25,
+      "prompt_tokens": 78,
+      "total_tokens": 103,
+      "prompt_tokens_details": {
+        "cached_tokens": 8
+      }
+    },
+    "id": "chatcmpl-FdBSP3fXnLDngHTQug8XfadxDFQozCD6",
+    "timings": {
+      "cache_n": 8,
+      "prompt_n": 70,
+      "prompt_ms": 92.139,
+      "prompt_per_token_ms": 1.3162714285714285,
+      "prompt_per_second": 759.7217247853787,
+      "predicted_n": 25,
+      "predicted_ms": 425.547,
+      "predicted_per_token_ms": 17.731125000000002,
+      "predicted_per_second": 56.398000690875506
+    }
+  }
+}

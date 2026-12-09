@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "case_id": "seed42_json_invoice_256_none",
+    "seed": 42,
+    "mode": "none",
+    "max_tokens": 256,
+    "wall_s": 0.498,
+    "finish_reason": "stop",
+    "predicted_n": 23,
+    "predicted_tps": 56.32,
+    "reasoning_chars": 0,
+    "content_chars": 55
+  },
+  "request": {
+    "model": "Spark-X2.6-4B",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Invoice INV-42 is paid and totals 18 USD. Return only a JSON object with keys invoice_id, amount_usd, and status. No markdown."
+      }
+    ],
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "max_tokens": 256,
+    "seed": 42,
+    "stream": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"invoice_id\":\"INV-42\",\"amount_usd\":18,\"status\":\"paid\"}"
+        }
+      }
+    ],
+    "created": 1796826354,
+    "model": "D:\\ai_models\\.ollama\\models\\blobs\\sha256-145c2aa606820663f26ad530b8fc141ed885e2e9ca29f9be7c3bfe8931d58b81",
+    "system_fingerprint": "b12839-ec3dac264",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 23,
+      "prompt_tokens": 53,
+      "total_tokens": 76,
+      "prompt_tokens_details": {
+        "cached_tokens": 9
+      }
+    },
+    "id": "chatcmpl-UQNZhxFee01wrvNdxKOaDdHtf1mkUBdM",
+    "timings": {
+      "cache_n": 9,
+      "prompt_n": 44,
+      "prompt_ms": 82.114,
+      "prompt_per_token_ms": 1.8662272727272728,
+      "prompt_per_second": 535.8404169812699,
+      "predicted_n": 23,
+      "predicted_ms": 390.623,
+      "predicted_per_token_ms": 17.75559090909091,
+      "predicted_per_second": 56.3202883598764
+    }
+  }
+}
