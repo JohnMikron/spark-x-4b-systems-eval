@@ -1,6 +1,6 @@
 # Spark-X 4B & 1.7B Local SLM Systems Evaluation
 
-Empirical evaluation, prototype artifacts, and session forensics testing local small language models (**Spark-X 2.6-4B** and **Spark-X2.6-1.7B**) inside an iterative tool-calling harness (`llama.cpp` + DeepSeek Harness) on consumer hardware (**Intel Core i7-4930K, 32GB DDR3, 1× NVIDIA RTX 3060 12GB, Windows 11 x64 + WSL2**).
+Empirical evaluation, prototype artifacts, session forensics, and upstream `XHToken/Spark-X2.6` verification (`#33`, `#19`, `#20`) testing local small language models (**Spark-X 2.6-4B** and **Spark-X2.6-1.7B**) across `llama.cpp`, `DSpark` speculative decoding, and an iterative tool-calling harness (`DeepSeek Harness`) on consumer hardware (**Intel Core i7-4930K, 32GB DDR3, 1× NVIDIA RTX 3060 12GB, Windows 11 x64 + WSL2**).
 
 Rather than synthetic single-turn benchmarks, this repository collects real multi-step prototype tasks—in C11, Rust, and Python—alongside **honest forensic audits of where the 4B/1.7B models failed, skewed benchmarks, left subtle systems bugs, or required human/frontier intervention**.
 
@@ -50,7 +50,11 @@ Rather than synthetic single-turn benchmarks, this repository collects real mult
 │   ├── session_cdf40103_dump.txt                 # 4B Dual-Snake trace (99.31% KV cache hit)
 │   ├── session_552a23da_dump.txt                 # 1.7B Dual-Snake trace (37-step loop trap)
 │   ├── turn5_detailed_story.txt                  # PhotoCraft WSL2 9P trace (305 turns)
-│   └── forensics_metrics_full.json               # Token & KV-cache telemetry
+│   ├── forensics_metrics_full.json               # Token & KV-cache telemetry
+│   ├── controlled_ab_per_step_traces.json        # Discussion #33: 1.7B A/B compaction replay (Runs A-D)
+│   ├── dual_snake_cyberpunk_prefix.py            # Standalone 764-line pre-fix script for Runs C/D
+│   ├── issue19_traces/                           # Issue #19: 15 request/response JSONs (seeds 42, 43, 44)
+│   └── issue20_dspark/                           # Issue #20: DSpark n-max=7 benchmarks & b12839 repro log
 │
 └── 10_Model_Research_Deliverable/
     ├── AI-Models-Research-2026.md                # Output of Nov 11 web-research & synthesis benchmark task
@@ -100,7 +104,7 @@ Full per-step token, cache-read, compaction, and error traces for all four runs 
 Hardware-verified on Windows 11 Pro x64 (`i7-4930K`, `NVIDIA RTX 3060 12GB`, `CUDA 12.8`) with `Spark-X2.6-4B.Q8_0` (`sha256-145c2aa606820663f26ad530b8fc141ed885e2e9ca29f9be7c3bfe8931d58b81`) at `32,768` context (`-fa on -ctk f16 -ctv f16 --reasoning-format deepseek-legacy --jinja`):
 
 1. **Issue [#19](https://github.com/XHToken/Spark-X2.6/issues/19) — `none` / `low` / `high` Thinking Routing & 3-Seed Convergence (`llama.cpp b12839`):**
-   - Verified `chat_template_kwargs` routing (`none` = 0 reasoning chars; `low` & `high` produce distinct trajectories; `medium` rejected with HTTP 400 by the template).
+   - Verified `chat_template_kwargs` routing for the model's supported modes (`none` = 0 reasoning chars; `low` & `high` produce distinct trajectories).
    - Tested Tarjan articulation-points coding at `max_tokens=8192` across 3 seeds (`42`, `43`, `44`): **`high` exhausted all `8,192` tokens inside `<think>` with `0` answer chars in 3/3 seeds**, while **`low` converged with full code in 2/3 seeds** (`4,257` and `6,042` tokens `stop`) and hit the `8,192` cap in `1/3` seeds (`44`).
    - Full per-run `request` and `response` JSON traces (15 runs + `summary.json`) are archived in [`07_Forensics_and_Session_Logs/issue19_traces/`](07_Forensics_and_Session_Logs/issue19_traces/).
 
